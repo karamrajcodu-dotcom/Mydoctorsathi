@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyDoctorSathi.com | Gorakhpur ka Healthcare Directory</title>
+<meta name="description" content="Gorakhpur ke top doctors, hospitals, ambulance aur medicine — sab ek jagah. Free guidance, WhatsApp appointment.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#13312c;
+  --paper:#f7f4ee;
+  --teal:#0e5a52;
+  --teal-deep:#0a3f3a;
+  --terra:#c4622d;
+  --terra-soft:#f0d8c6;
+  --line:#d8d2c2;
+  --green:#16a34a;
+  --green-light:#dcfce7;
+  --white:#ffffff;
+  --font-d:'Poppins','Noto Sans Devanagari',sans-serif;
+  --font-b:'Noto Sans Devanagari','Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-b);line-height:1.6;padding-top:48px;}
+a{color:inherit;text-decoration:none;}
+
+/* ── EMERGENCY BAR ── */
+.ebar{
+  position:fixed;top:0;left:0;right:0;height:48px;
+  background:var(--terra);color:var(--white);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--font-d);font-weight:600;font-size:0.9rem;z-index:1000;
+}
+.ebar .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.6s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.ebar a{border-bottom:1px solid rgba(255,255,255,.6);}
+
+/* ── HEADER ── */
+header{background:var(--teal-deep);color:var(--white);padding:16px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.logo{font-family:var(--font-d);font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:10px;}
+.logo .mark{width:34px;height:34px;background:var(--terra);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+nav{display:flex;gap:22px;font-size:.9rem;font-weight:500;flex-wrap:wrap;}
+nav a:hover{color:var(--terra-soft);}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,var(--teal) 0%,var(--teal-deep) 100%);
+  color:var(--white);padding:60px 6% 80px;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;
+}
+.hero-eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;color:var(--terra-soft);font-weight:700;margin-bottom:14px;}
+.hero h1{font-family:var(--font-d);font-size:2.4rem;font-weight:700;line-height:1.25;margin-bottom:16px;}
+.hero .lead{font-size:1rem;color:#dce9e6;max-width:500px;margin-bottom:28px;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{display:inline-block;padding:13px 24px;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;border:none;transition:transform .15s,box-shadow .15s;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--terra);color:#fff;}
+.btn-primary:hover{box-shadow:0 8px 20px rgba(196,98,45,.4);}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);}
+.hero-card{background:#fff;color:var(--ink);border-radius:14px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+.hero-card h3{font-family:var(--font-d);font-size:1rem;margin-bottom:14px;color:var(--teal-deep);}
+.stat-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem;}
+.stat-row:last-child{border-bottom:none;}
+.stat-row b{color:var(--terra);font-family:var(--font-d);}
+
+/* ── SEARCH BAR ── */
+.search-section{background:var(--white);padding:32px 6%;border-bottom:1px solid var(--line);}
+.search-wrap{max-width:700px;margin:0 auto;position:relative;}
+.search-inner{display:flex;background:var(--paper);border:2px solid var(--line);border-radius:50px;overflow:hidden;transition:border .2s;}
+.search-inner:focus-within{border-color:var(--teal);}
+.search-inner input{flex:1;border:none;background:transparent;padding:14px 22px;font-size:1rem;font-family:var(--font-b);color:var(--ink);outline:none;}
+.search-inner button{background:var(--teal);color:#fff;border:none;padding:14px 28px;font-weight:700;font-size:.9rem;font-family:var(--font-b);cursor:pointer;transition:background .2s;}
+.search-inner button:hover{background:var(--teal-deep);}
+.search-dropdown{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.12);overflow:hidden;z-index:50;display:none;}
+.search-dropdown.show{display:block;}
+.sdrop-item{padding:12px 20px;cursor:pointer;display:flex;align-items:center;gap:12px;font-size:.88rem;border-bottom:1px solid var(--line);transition:background .15s;}
+.sdrop-item:last-child{border-bottom:none;}
+.sdrop-item:hover{background:var(--paper);}
+.sdrop-item .si-emoji{font-size:1.3rem;flex-shrink:0;}
+.sdrop-item b{display:block;font-size:.88rem;}
+.sdrop-item span{color:#5a6b67;font-size:.78rem;}
+
+/* ── SECTION SHARED ── */
+section.blk{padding:60px 6%;}
+.section-head{text-align:center;max-width:660px;margin:0 auto 40px;}
+.section-eyebrow{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:10px;}
+.section-head h2{font-family:var(--font-d);font-size:1.85rem;color:var(--teal-deep);margin-bottom:10px;}
+.section-head p{color:#5a6b67;font-size:.95rem;}
+
+/* ── CATEGORY TILES ── */
+.cat-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:900px;margin:0 auto;}
+.cat-tile{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px 20px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.cat-tile:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(14,90,82,.12);}
+.cat-tile .ct-icon{font-size:2.2rem;}
+.cat-tile h4{font-family:var(--font-d);font-size:1rem;color:var(--teal-deep);}
+.cat-tile p{font-size:.78rem;color:#5a6b67;}
+.cat-tile .ct-chip{font-size:.72rem;background:#e3ede9;color:var(--teal-deep);padding:2px 10px;border-radius:20px;font-weight:600;}
+
+/* ── HOW IT WORKS ── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.step{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 20px;}
+.step .num{font-family:var(--font-d);font-size:.78rem;font-weight:700;color:#fff;background:var(--teal);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+.step h4{font-family:var(--font-d);font-size:1rem;margin-bottom:8px;}
+.step p{font-size:.88rem;color:#5a6b67;}
+
+/* ── FILTER CHIPS ── */
+.chip-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;}
+.chip{padding:7px 16px;border-radius:20px;background:var(--white);border:1px solid var(--line);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .15s;}
+.chip.active,.chip:hover{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+/* ── DOCTOR CARDS ── */
+.doctor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.doctor-card{background:var(--white);border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .2s,box-shadow .2s;}
+.doctor-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(14,90,82,.12);}
+.doc-photo{height:140px;background:linear-gradient(135deg,var(--teal-deep),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-d);font-size:2rem;font-weight:700;position:relative;}
+.doc-photo .exp-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.35);color:#fff;font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:20px;}
+.doc-body{padding:16px 18px;}
+.doc-tag{display:inline-block;font-size:.72rem;color:var(--teal-deep);background:#e3ede9;padding:2px 9px;border-radius:5px;font-weight:600;margin-bottom:8px;}
+.doc-body h4{font-family:var(--font-d);font-size:1rem;margin-bottom:3px;}
+.doc-degree{font-size:.75rem;color:#5a6b67;margin-bottom:8px;}
+.doc-meta{font-size:.82rem;color:#5a6b67;margin-bottom:3px;}
+.doc-meta b{color:var(--ink);}
+.doc-fees-row{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-radius:8px;padding:8px 12px;margin:10px 0;}
+.doc-fees-label{font-size:.75rem;color:#5a6b67;}
+.doc-fees-amt{font-family:var(--font-d);font-size:1.1rem;font-weight:700;color:var(--terra);}
+.doc-actions{display:flex;gap:8px;margin-top:10px;}
+.doc-actions a{flex:1;text-align:center;padding:9px 0;border-radius:7px;font-size:.82rem;font-weight:700;}
+.act-wa{background:#25d366;color:#fff;}
+.act-wa:hover{background:#128c4e;}
+.act-call{background:var(--paper);border:1px solid var(--line);color:var(--ink);}
+.act-call:hover{background:var(--terra-soft);}
+.doc-note{font-size:.72rem;color:var(--terra);margin-top:6px;}
+
+/* ── HOSPITAL CARDS ── */
+.hospital-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.hosp-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;gap:16px;transition:transform .2s;}
+.hosp-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(14,90,82,.09);}
+.hosp-icon{width:50px;height:50px;border-radius:10px;background:var(--terra-soft);color:var(--terra);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.hosp-card h4{font-family:var(--font-d);font-size:.98rem;margin-bottom:5px;}
+.hosp-card p{font-size:.82rem;color:#5a6b67;margin-bottom:3px;}
+.badges{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;}
+.badge{font-size:.7rem;background:#e3ede9;color:var(--teal-deep);padding:2px 8px;border-radius:5px;font-weight:600;}
+.badge.red{background:#fee2e2;color:#991b1b;}
+.badge.gold{background:#fef9c3;color:#854d0e;}
+.hosp-wa{display:inline-block;margin-top:10px;background:#25d366;color:#fff;border-radius:6px;padding:6px 14px;font-size:.78rem;font-weight:700;}
+.hosp-wa:hover{background:#128c4e;}
+
+/* ── AMBULANCE ── */
+.amb-banner{background:var(--terra);color:#fff;border-radius:14px;padding:22px 28px;display:flex;align-items:center;gap:20px;margin-bottom:28px;animation:pulse-border 2s infinite;}
+@keyframes pulse-border{0%,100%{box-shadow:0 0 0 0 rgba(196,98,45,.4);}50%{box-shadow:0 0 0 12px rgba(196,98,45,0);}}
+.amb-banner .ab-icon{font-size:2.5rem;flex-shrink:0;}
+.amb-banner h3{font-family:var(--font-d);font-size:1.15rem;margin-bottom:4px;}
+.amb-banner p{font-size:.85rem;opacity:.9;}
+.amb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.amb-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px;}
+.amb-card.highlight{border:2px solid var(--terra);}
+.amb-head{font-weight:700;font-size:.92rem;}
+.amb-num{font-family:var(--font-d);font-size:2rem;font-weight:700;color:var(--terra);}
+.amb-desc{font-size:.82rem;color:#5a6b67;flex:1;}
+.btn-call{display:block;text-align:center;background:var(--terra);color:#fff;border-radius:7px;padding:10px;font-weight:700;font-size:.85rem;margin-top:6px;}
+.btn-call:hover{background:#a0481e;}
+.btn-wa-amb{display:block;text-align:center;background:#25d366;color:#fff;border-radius:7px;padding:10px;font-weight:700;font-size:.85rem;margin-top:6px;}
+
+/* ── MEDICINES ── */
+.med-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.med-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;text-align:center;transition:transform .2s;}
+.med-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(14,90,82,.09);}
+.med-card .mc-icon{font-size:2.5rem;}
+.med-card h4{font-family:var(--font-d);font-size:1rem;color:var(--teal-deep);}
+.med-card p{font-size:.85rem;color:#5a6b67;flex:1;}
+.btn-wa-med{display:block;background:#25d366;color:#fff;border-radius:8px;padding:11px;font-weight:700;font-size:.88rem;}
+.btn-wa-med:hover{background:#128c4e;}
+
+/* ── COST TABLE ── */
+.cost-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.05);}
+.cost-table th,.cost-table td{padding:13px 20px;text-align:left;font-size:.9rem;border-bottom:1px solid var(--line);}
+.cost-table th{background:var(--teal-deep);color:#fff;font-family:var(--font-d);font-size:.82rem;}
+.cost-table tr:last-child td{border-bottom:none;}
+.cost-table td.price{color:var(--terra);font-weight:700;font-family:var(--font-d);}
+.cost-table tr:hover td{background:#f0faf8;}
+
+/* ── CONTACT ── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;background:var(--teal-deep);border-radius:18px;padding:44px;color:#fff;}
+.contact-info h2{font-family:var(--font-d);font-size:1.65rem;margin-bottom:12px;}
+.contact-info p{color:#cfe3df;font-size:.92rem;margin-bottom:22px;}
+.info-row{display:flex;gap:12px;margin-bottom:14px;font-size:.9rem;}
+.info-row .ic{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+form{background:#fff;border-radius:14px;padding:26px;}
+.form-group{margin-bottom:14px;}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:5px;}
+input,select,textarea{width:100%;padding:10px 13px;border:1px solid var(--line);border-radius:7px;font-family:var(--font-b);font-size:.9rem;color:var(--ink);background:var(--paper);}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;}
+textarea{resize:vertical;min-height:80px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn-submit{width:100%;background:var(--terra);color:#fff;padding:13px;border-radius:8px;font-weight:700;font-size:.92rem;border:none;cursor:pointer;margin-top:4px;}
+.btn-submit:hover{box-shadow:0 8px 18px rgba(196,98,45,.3);}
+
+/* ── TIPS BOX ── */
+.tips{background:#e3ede9;border-radius:12px;padding:22px 26px;margin-top:28px;}
+.tips h4{font-family:var(--font-d);color:var(--teal-deep);margin-bottom:12px;font-size:.95rem;}
+.tips ol,.tips ul{padding-left:20px;}
+.tips li{font-size:.88rem;color:var(--ink);margin-bottom:6px;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:#cfd9d6;padding:36px 6% 20px;text-align:center;font-size:.82rem;}
+.foot-links{display:flex;justify-content:center;gap:22px;margin-bottom:16px;flex-wrap:wrap;}
+footer a:hover{color:var(--terra-soft);}
+.disclaimer{max-width:700px;margin:0 auto 16px;font-size:.75rem;color:#8aa39d;line-height:1.55;}
+
+/* ── FLOATING BTN ── */
+.float-btn{position:fixed;bottom:22px;right:18px;z-index:200;background:var(--terra);color:#fff;border-radius:30px;padding:11px 20px;font-size:.85rem;font-weight:700;box-shadow:0 4px 18px rgba(196,98,45,.5);animation:float-p 2s infinite;}
+.float-btn:hover{background:#a0481e;}
+@keyframes float-p{0%,100%{box-shadow:0 4px 18px rgba(196,98,45,.5);}50%{box-shadow:0 4px 28px rgba(196,98,45,.8);}}
+
+/* ── PAGE SYSTEM ── */
+.page-section{display:none;}
+.page-section.active{display:block;}
+.page-header{background:var(--teal-deep);color:#fff;padding:16px 6%;display:flex;align-items:center;gap:16px;position:sticky;top:48px;z-index:80;}
+.page-header h2{font-family:var(--font-d);font-size:1.1rem;}
+.back-btn{background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:7px;padding:7px 14px;font-size:.82rem;font-weight:600;cursor:pointer;}
+.back-btn:hover{background:rgba(255,255,255,.25);}
+.sub-filter{padding:20px 6%;background:var(--white);border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.sub-filter input,.sub-filter select{padding:9px 14px;border:1px solid var(--line);border-radius:7px;font-family:var(--font-b);font-size:.88rem;background:var(--paper);color:var(--ink);}
+.sub-filter input{flex:1;min-width:180px;}
+.sub-filter input:focus,.sub-filter select:focus{outline:2px solid var(--teal);}
+.section-pad{padding:28px 6% 50px;}
+.no-result{text-align:center;padding:50px 20px;color:#5a6b67;}
+.no-result p{font-size:1.1rem;margin-top:10px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:44px;}
+  .hero-card{display:none;}
+  .steps{grid-template-columns:1fr;}
+  .doctor-grid{grid-template-columns:repeat(2,1fr);}
+  .hospital-grid{grid-template-columns:1fr;}
+  .amb-grid{grid-template-columns:1fr 1fr;}
+  .med-grid{grid-template-columns:1fr;}
+  .cat-tiles{grid-template-columns:repeat(2,1fr);}
+  .contact-wrap{grid-template-columns:1fr;padding:26px;}
+  nav{display:none;}
+  nav.open{display:flex;flex-direction:column;position:absolute;top:48px;left:0;right:0;background:var(--teal-deep);padding:12px 6%;z-index:99;}
+  .hamburger{display:block;}
+}
+@media(max-width:560px){
+  .doctor-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:1.8rem;}
+  .form-row{grid-template-columns:1fr;}
+  .ebar{font-size:.75rem;}
+  .amb-grid{grid-template-columns:1fr;}
+  .cat-tiles{grid-template-columns:repeat(2,1fr);}
+}
+@media(prefers-reduced-motion:reduce){.dot,.float-btn,.amb-banner{animation:none;}}
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BAR -->
+<div class="ebar">
+  <span class="dot"></span>
+  आपातकाल? अभी call करें:&nbsp;<a href="tel:+916393668568">+91-63936-68568</a>&nbsp;| या 108 (Free Ambulance)
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="mark">🩺</span>
+    MyDoctorSathi.com
+  </div>
+  <nav id="mainNav">
+    <a href="#" onclick="goHome()">होम</a>
+    <a href="#" onclick="showPage('doctors-page')">डॉक्टर खोजें</a>
+    <a href="#" onclick="showPage('hospitals-page')">हॉस्पिटल</a>
+    <a href="#" onclick="showPage('ambulance-page')">एम्बुलेंस</a>
+    <a href="#" onclick="showPage('medicines-page')">दवाइयां</a>
+    <a href="#contact-sec">संपर्क</a>
+  </nav>
+  <button class="hamburger" onclick="toggleNav()">&#9776;</button>
+</header>
+
+<!-- ████ HOME ████ -->
+<div id="home-page" class="page-section active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">Gorakhpur • Free Health Guidance • 24x7</div>
+      <h1>बीमारी में परेशान न हों — सही डॉक्टर, सही हॉस्पिटल, सही जानकारी</h1>
+      <p class="lead">Gorakhpur ke top 30+ doctors, 20 hospitals, ambulance seva — sab ek jagah. WhatsApp ya call karein, hum 15 minute mein sahi direction batayenge.</p>
+      <div class="hero-cta">
+        <a href="#contact-sec" class="btn btn-primary">अभी संपर्क करें</a>
+        <a href="#" onclick="showPage('doctors-page')" class="btn btn-ghost">डॉक्टर लिस्ट देखें</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>📊 MyDoctorSathi — अब तक</h3>
+      <div class="stat-row"><span>Verified Doctors (30+ specialties)</span><b>30+</b></div>
+      <div class="stat-row"><span>Partner Hospitals Gorakhpur</span><b>20</b></div>
+      <div class="stat-row"><span>24x7 Ambulance Seva</span><b>108 / 112</b></div>
+      <div class="stat-row"><span>WhatsApp Reply Time</span><b>~15 min</b></div>
+      <div class="stat-row"><span>Ilaaj Cost Guide</span><b>Free</b></div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="search-section">
+    <div class="search-wrap">
+      <div class="search-inner">
+        <input type="text" id="mainSearch" placeholder="बीमारी, Doctor ya Hospital का नाम लिखें…" oninput="liveSearch()" autocomplete="off">
+        <button onclick="doSearch()">🔍 खोजें</button>
+      </div>
+      <div class="search-dropdown" id="searchDrop"></div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="blk" style="background:var(--white);">
+    <div class="section-head">
+      <div class="section-eyebrow">हमारी सेवाएं</div>
+      <h2>आप क्या ढूंढ रहे हैं?</h2>
+      <p>Neeche ki category par click karein aur turant jankari payein.</p>
+    </div>
+    <div class="cat-tiles">
+      <div class="cat-tile" onclick="showPage('doctors-page')">
+        <span class="ct-icon">👨‍⚕️</span>
+        <h4>Doctors</h4>
+        <p>Specialist doctor dhundho</p>
+        <span class="ct-chip">30+ Verified</span>
+      </div>
+      <div class="cat-tile" onclick="showPage('hospitals-page')">
+        <span class="ct-icon">🏥</span>
+        <h4>Hospitals</h4>
+        <p>Sarkari aur Private</p>
+        <span class="ct-chip">20 Hospitals</span>
+      </div>
+      <div class="cat-tile" onclick="showPage('ambulance-page')">
+        <span class="ct-icon">🚑</span>
+        <h4>Ambulance</h4>
+        <p>Emergency 24x7</p>
+        <span class="ct-chip">Free 108</span>
+      </div>
+      <div class="cat-tile" onclick="showPage('medicines-page')">
+        <span class="ct-icon">💊</span>
+        <h4>Medicines</h4>
+        <p>Prescription order</p>
+        <span class="ct-chip">WhatsApp</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="blk">
+    <div class="section-head">
+      <div class="section-eyebrow">कैसे काम करता है</div>
+      <h2>तीन आसान कदम</h2>
+      <p>Aapko bas apni takleef batani hai — baaki hum sambhal lete hain.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>अपनी समस्या बताएं</h4>
+        <p>Search karein ya neeche form mein apni bimari, lakshan (symptoms) aur area likhein.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>हम सुझाव देंगे</h4>
+        <p>Hum aapko best doctor, hospital aur anumanit cost 15 minute mein WhatsApp/call par batayenge.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Appointment Fix</h4>
+        <p>WhatsApp par seedha doctor se appointment book karein — bilkul free mein.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALTY SHORTCUTS -->
+  <section class="blk" style="background:var(--white);">
+    <div class="section-head">
+      <div class="section-eyebrow">Speciality ke hisaab se</div>
+      <h2>Kaunsi Bimari ke liye Kaunsa Doctor?</h2>
+    </div>
+    <div class="chip-bar" id="specChips">
+      <span class="chip" onclick="filterAndShow('Cardiology')">❤️ हृदय रोग</span>
+      <span class="chip" onclick="filterAndShow('Orthopedics')">🦴 हड्डी रोग</span>
+      <span class="chip" onclick="filterAndShow('Gynecology')">👩 महिला रोग</span>
+      <span class="chip" onclick="filterAndShow('Pediatrics')">👶 बाल रोग</span>
+      <span class="chip" onclick="filterAndShow('Ophthalmology')">👁️ नेत्र रोग</span>
+      <span class="chip" onclick="filterAndShow('Neurology')">🧠 न्यूरो / दिमाग</span>
+      <span class="chip" onclick="filterAndShow('Nephrology')">🫘 किडनी रोग</span>
+      <span class="chip" onclick="filterAndShow('Dentistry')">🦷 दंत रोग</span>
+      <span class="chip" onclick="filterAndShow('Dermatology')">🧴 त्वचा रोग</span>
+      <span class="chip" onclick="filterAndShow('Oncology')">🩺 कैंसर</span>
+      <span class="chip" onclick="filterAndShow('ENT')">👂 ENT</span>
+    </div>
+  </section>
+
+  <!-- COST TABLE -->
+  <section class="blk" id="cost-sec">
+    <div class="section-head">
+      <div class="section-eyebrow">अनुमानित खर्च</div>
+      <h2>Treatment का संभावित Cost</h2>
+      <p>Yeh ek estimated range hai — actual cost hospital aur case ke hisaab se alag ho sakta hai.</p>
+    </div>
+    <table class="cost-table">
+      <tr><th>इलाज / सेवा</th><th>सरकारी हॉस्पिटल</th><th>प्राइवेट हॉस्पिटल</th></tr>
+      <tr><td>सामान्य OPD जांच</td><td class="price">₹0 – ₹50</td><td class="price">₹300 – ₹1,000</td></tr>
+      <tr><td>Cardiology Consultation</td><td class="price">₹500 (AIIMS)</td><td class="price">₹500 – ₹1,000</td></tr>
+      <tr><td>सामान्य भर्ती (1 दिन)</td><td class="price">₹200 – ₹500</td><td class="price">₹2,000 – ₹5,000</td></tr>
+      <tr><td>Normal Delivery</td><td class="price">₹500 – ₹1,500</td><td class="price">₹15,000 – ₹30,000</td></tr>
+      <tr><td>छोटी Surgery</td><td class="price">₹2,000 – ₹8,000</td><td class="price">₹20,000 – ₹60,000</td></tr>
+      <tr><td>ICU (प्रति दिन)</td><td class="price">₹500 – ₹1,500</td><td class="price">₹5,000 – ₹15,000</td></tr>
+      <tr><td>Eye Surgery (Cataract)</td><td class="price">Free / ₹500</td><td class="price">₹20,000 – ₹50,000</td></tr>
+      <tr><td>Knee Replacement</td><td class="price">₹20,000 – ₹40,000</td><td class="price">₹80,000 – ₹1,50,000</td></tr>
+    </table>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="blk" id="contact-sec">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h2>अपनी समस्या बताएं</h2>
+        <p>Form bharein — hamari team 15 minute mein aapse sampark karegi aur sahi doctor/hospital suggest karegi. Bilkul free!</p>
+        <div class="info-row"><div class="ic">📞</div><div>Helpline<br><b>+91-63936-68568</b></div></div>
+        <div class="info-row"><div class="ic">💬</div><div>WhatsApp<br><a href="https://wa.me/916393668568" style="font-weight:700;color:var(--terra-soft);">+91-63936-68568</a></div></div>
+        <div class="info-row"><div class="ic">📍</div><div>Gorakhpur, Uttar Pradesh</div></div>
+        <div class="info-row"><div class="ic">🌐</div><div>mydoctorsathi.com</div></div>
+      </div>
+      <form onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group"><label>आपका नाम</label><input type="text" placeholder="जैसे: Ramesh Kumar" required></div>
+          <div class="form-group"><label>Mobile Number</label><input type="tel" placeholder="10 अंकों का नंबर" required></div>
+        </div>
+        <div class="form-group"><label>बीमारी / लक्षण</label><input type="text" placeholder="जैसे: सीने में दर्द, हड्डी टूटना…"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Speciality चुनें</label>
+            <select>
+              <option>सामान्य चिकित्सक</option><option>हृदय रोग (Cardiology)</option><option>हड्डी रोग (Ortho)</option>
+              <option>शिशु रोग (Pediatrics)</option><option>महिला रोग (Gynecology)</option><option>नेत्र रोग (Eye)</option>
+              <option>न्यूरो (Neurology)</option><option>किडनी (Nephrology)</option><option>कैंसर (Oncology)</option><option>अन्य</option>
+            </select>
+          </div>
+          <div class="form-group"><label>आपका इलाका</label><input type="text" placeholder="जैसे: Golghar, Betiahata…"></div>
+        </div>
+        <div class="form-group"><label>अतिरिक्त जानकारी</label><textarea placeholder="कोई भी जरूरी बात यहाँ लिखें…"></textarea></div>
+        <button type="submit" class="btn-submit">📨 अनुरोध भेजें</button>
+      </form>
+    </div>
+  </section>
+
+</div><!-- end home-page -->
+
+<!-- ████ DOCTORS PAGE ████ -->
+<div id="doctors-page" class="page-section">
+  <div class="page-header">
+    <button class="back-btn" onclick="goHome()">← वापस</button>
+    <h2>👨‍⚕️ Gorakhpur के Top Doctors</h2>
+  </div>
+  <div class="sub-filter">
+    <input type="text" id="docSearch" placeholder="Doctor, Specialty, Hospital…" oninput="filterDoctors()">
+    <select id="specSel" onchange="filterDoctors()">
+      <option value="">सभी Specialty</option>
+      <option>Cardiology</option><option>Orthopedics</option><option>Gynecology</option>
+      <option>Pediatrics</option><option>Ophthalmology</option><option>Neurology</option>
+      <option>Nephrology</option><option>Dentistry</option><option>Dermatology</option>
+      <option>Oncology</option><option>ENT</option>
+    </select>
+  </div>
+  <div class="section-pad">
+    <div class="doctor-grid" id="docGrid"></div>
+  </div>
+</div>
+
+<!-- ████ HOSPITALS PAGE ████ -->
+<div id="hospitals-page" class="page-section">
+  <div class="page-header">
+    <button class="back-btn" onclick="goHome()">← वापस</button>
+    <h2>🏥 Gorakhpur के Top 20 Hospitals</h2>
+  </div>
+  <div class="sub-filter">
+    <input type="text" id="hospSearch" placeholder="Hospital, Area, Specialty…" oninput="filterHospitals()">
+    <select id="hospTypeSel" onchange="filterHospitals()">
+      <option value="">सभी</option><option value="Sarkari">सरकारी (Free)</option><option value="Private">Private (Paid)</option>
+    </select>
+  </div>
+  <div class="section-pad">
+    <div class="hospital-grid" id="hospGrid"></div>
+  </div>
+</div>
+
+<!-- ████ AMBULANCE PAGE ████ -->
+<div id="ambulance-page" class="page-section">
+  <div class="page-header">
+    <button class="back-btn" onclick="goHome()">← वापस</button>
+    <h2>🚑 Ambulance Seva — Gorakhpur</h2>
+  </div>
+  <div class="section-pad">
+    <div class="amb-banner">
+      <div class="ab-icon">🚨</div>
+      <div>
+        <h3>Emergency में हैं? अभी call करें!</h3>
+        <p>108 — Free Government Ambulance | 112 — All Emergency Services | 24 ghante, 7 din</p>
+      </div>
+    </div>
+    <div class="amb-grid">
+      <div class="amb-card highlight">
+        <div class="amb-head">🆘 All Emergency</div>
+        <div class="amb-num">112</div>
+        <div class="amb-desc">Police, Fire, Ambulance — sab ek number par. Gorakhpur mein 24x7.</div>
+        <a href="tel:112" class="btn-call">📞 Call 112</a>
+      </div>
+      <div class="amb-card">
+        <div class="amb-head">🚑 UP Free Ambulance</div>
+        <div class="amb-num">108</div>
+        <div class="amb-desc">Bilkul FREE sarkari ambulance — Gorakhpur ke liye 24x7 available.</div>
+        <a href="tel:108" class="btn-call">📞 Call 108 — Free</a>
+      </div>
+      <div class="amb-card">
+        <div class="amb-head">🤱 Mahila Ambulance</div>
+        <div class="amb-num">102</div>
+        <div class="amb-desc">Pregnant mahilaon ke liye free ambulance — Janani Suraksha Yojana.</div>
+        <a href="tel:102" class="btn-call">📞 Call 102</a>
+      </div>
+      <div class="amb-card">
+        <div class="amb-head">👶 Child Helpline</div>
+        <div class="amb-num">1098</div>
+        <div class="amb-desc">Bachon ki emergency ke liye — Childline India 24x7.</div>
+        <a href="tel:1098" class="btn-call">📞 Call 1098</a>
+      </div>
+      <div class="amb-card">
+        <div class="amb-head">🏥 AIIMS Emergency</div>
+        <div class="amb-num">24x7</div>
+        <div class="amb-desc">AIIMS Gorakhpur, Kunraghat — Superspecialty emergency department.</div>
+        <a href="tel:112" class="btn-call">📞 Emergency Call</a>
+      </div>
+      <div class="amb-card">
+        <div class="amb-head">💬 WhatsApp Help</div>
+        <div class="amb-num">+91 63936 68568</div>
+        <div class="amb-desc">MyDoctorSathi se ambulance coordinate karein — WhatsApp par.</div>
+        <a href="https://wa.me/916393668568?text=Mujhe%20Gorakhpur%20mein%20ambulance%20chahiye!" target="_blank" class="btn-wa-amb">💬 WhatsApp Karein</a>
+      </div>
+    </div>
+    <div class="tips">
+      <h4>⚠️ Emergency mein kya karein?</h4>
+      <ol>
+        <li>Pehle 108 ya 112 call karein — sabse pehle</li>
+        <li>Patient ko bilkul mat hilayen (agar accident hai)</li>
+        <li>Hospital ka naam aur apna area clearly batayein</li>
+        <li>Phone on rakhein — ambulance driver call kar sakta hai</li>
+        <li>Agar accident ho to nazdeeki hospital seedha le jayein</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ████ MEDICINES PAGE ████ -->
+<div id="medicines-page" class="page-section">
+  <div class="page-header">
+    <button class="back-btn" onclick="goHome()">← वापस</button>
+    <h2>💊 Medicine Order — Gorakhpur</h2>
+  </div>
+  <div class="section-pad">
+    <div class="med-grid">
+      <div class="med-card">
+        <div class="mc-icon">📋</div>
+        <h4>Prescription Upload करें</h4>
+        <p>Doctor ki prescription WhatsApp par bhejein. Hum aapke ghar tak sahi medicine pahunchayenge ya nearest pharmacy batayenge.</p>
+        <a href="https://wa.me/916393668568?text=Mujhe%20medicine%20chahiye%2C%20prescription%20bhej%20raha%20hoon" target="_blank" class="btn-wa-med">📤 Prescription WhatsApp पर भेजें</a>
+      </div>
+      <div class="med-card">
+        <div class="mc-icon">💬</div>
+        <h4>WhatsApp पर Order करें</h4>
+        <p>Medicine ka naam likhein aur WhatsApp par bhejein — hum price, availability aur nearest store batayenge.</p>
+        <a href="https://wa.me/916393668568?text=Mujhe%20ye%20medicine%20chahiye%3A%20" target="_blank" class="btn-wa-med">💊 Medicine Order करें</a>
+      </div>
+      <div class="med-card">
+        <div class="mc-icon">🏪</div>
+        <h4>Jan Aushadhi Kendra</h4>
+        <p>Government ke Pradhan Mantri Jan Aushadhi Kendras par branded se 50–90% sasti dawaiyan milti hain — bilkul original.</p>
+        <a href="https://wa.me/916393668568?text=Gorakhpur%20mein%20nearest%20Jan%20Aushadhi%20Kendra%20batayein" target="_blank" class="btn-wa-med">📍 Nearest Kendra Dhundho</a>
+      </div>
+      <div class="med-card">
+        <div class="mc-icon">🩺</div>
+        <h4>Online Doctor Consultation</h4>
+        <p>Ghar baithe doctor se baat karein, lakshan batayein aur digital prescription payein. Turat help ke liye WhatsApp karein.</p>
+        <a href="https://wa.me/916393668568?text=Mujhe%20online%20doctor%20consultation%20chahiye" target="_blank" class="btn-wa-med">👨‍⚕️ Doctor से बात करें</a>
+      </div>
+    </div>
+    <div class="tips" style="margin-top:24px;">
+      <h4>💡 Medicine order karte waqt dhyan rakhein</h4>
+      <ul>
+        <li>Hamesha registered doctor ki prescription ke saath medicine lein</li>
+        <li>Expiry date aur seal zaroor check karein</li>
+        <li>Duplicate ya loose dawaiyan kharidne se bachein</li>
+        <li>Jan Aushadhi Kendra par sasti lekin original dawaiyan milti hain</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-links">
+    <a href="#" onclick="goHome()">होम</a>
+    <a href="#" onclick="showPage('doctors-page')">डॉक्टर</a>
+    <a href="#" onclick="showPage('hospitals-page')">हॉस्पिटल</a>
+    <a href="#" onclick="showPage('ambulance-page')">एम्बुलेंस</a>
+    <a href="#" onclick="showPage('medicines-page')">दवाइयां</a>
+    <a href="#contact-sec">संपर्क</a>
+  </div>
+  <p class="disclaimer">
+    यह वेबसाइट केवल जानकारी और मार्गदर्शन के उद्देश्य से है। यह किसी डॉक्टर की सलाह का विकल्प नहीं है।
+    Emergency में सीधे नज़दीकी hospital जाएं या 108 पर call करें।<br>
+    This website is for information &amp; guidance only. In emergency, go to nearest hospital or call 108.
+  </p>
+  <p>© 2025 MyDoctorSathi.com — Gorakhpur, UP &nbsp;|&nbsp; 📞 +91-63936-68568</p>
+</footer>
+
+<!-- FLOATING EMERGENCY -->
+<a href="tel:108" class="float-btn">🚨 108 Emergency</a>
+
+<script>
+// ── DATA ──
+const PHONE = "916393668568";
+const WA = t => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+
+const doctors = [
+  {id:1,name:"Dr. Sudhir Kumar",degree:"MBBS, MD, DM",spec:"Cardiology",specH:"हृदय रोग",exp:"41+",hosp:"LifeCare Hospital",area:"Civil Lines",fees:800,time:"Mon-Sat 10-2",note:"99% Recommended, Top Cardiologist",ini:"SK"},
+  {id:2,name:"Dr. Prakash Chand Shahi",degree:"MBBS, MD",spec:"Cardiology",specH:"हृदय रोग",exp:"22+",hosp:"Shahi Global Hospital",area:"Gorakhpur",fees:600,time:"Mon-Sat 9-2",note:"99% Recommended",ini:"PS"},
+  {id:3,name:"Dr. Shivendra Rai",degree:"MBBS, MD",spec:"Cardiology",specH:"हृदय रोग",exp:"20+",hosp:"Rachit Hospital",area:"Medical College Road",fees:700,time:"Mon-Sat 10-1",note:"99% Recommended",ini:"SR"},
+  {id:4,name:"Dr. Ashutosh Prasad Tripathi",degree:"MBBS, MD, DM",spec:"Cardiology",specH:"हृदय रोग",exp:"20+",hosp:"AIIMS Gorakhpur",area:"Kunraghat",fees:500,time:"OPD Daily",note:"AIIMS Senior Cardiologist",ini:"AT"},
+  {id:5,name:"Dr. Mustak Ali",degree:"MBBS, MD",spec:"Cardiology",specH:"हृदय रोग",exp:"20",hosp:"Ayesha Heart Care Center",area:"Gorakhnath",fees:300,time:"Mon-Sat 9-5",note:"Cardiology Specialist",ini:"MA"},
+  {id:6,name:"Dr. Krishna Kumar Shahi",degree:"MBBS, MD, PGDCC",spec:"Cardiology",specH:"हृदय रोग",exp:"24",hosp:"Vertika Aarna Heart Care",area:"Taramandal / NH-28",fees:500,time:"Mon-Sat 10-2",note:"Award Winning Cardiologist",ini:"KS"},
+  {id:7,name:"Dr. Satish Nayak",degree:"MBBS, MS (Eye)",spec:"Ophthalmology",specH:"नेत्र रोग",exp:"25+",hosp:"Raj Eye Hospital",area:"Chatra Sangh Chauraha",fees:1000,time:"Mon-Sat 9-5",note:"Eye Specialist, Refractive & Glaucoma",ini:"SN"},
+  {id:8,name:"Dr. Surekha Kishore",degree:"MBBS, MS (Ophthal)",spec:"Ophthalmology",specH:"नेत्र रोग",exp:"20+",hosp:"AIIMS Gorakhpur",area:"Kunraghat",fees:500,time:"OPD Daily",note:"HOD Ophthalmology, AIIMS Gorakhpur",ini:"SK"},
+  {id:9,name:"Dr. Rita Mishra",degree:"MBBS, MD (Gynec)",spec:"Gynecology",specH:"महिला रोग",exp:"22",hosp:"Pragati Hospital",area:"Kunraghat",fees:500,time:"Mon-Sat 9-2",note:"Senior Gynecologist",ini:"RM"},
+  {id:10,name:"Dr. Pratima Pandey",degree:"MBBS, MD",spec:"Gynecology",specH:"महिला रोग",exp:"20",hosp:"Sheetla Care Centre",area:"Golghar, Station Road",fees:400,time:"Mon-Sat 10-2",note:"Experienced Gynecologist",ini:"PP"},
+  {id:11,name:"Dr. Arti Singh",degree:"MBBS, MS (Gynec)",spec:"Gynecology",specH:"महिला रोग",exp:"30+",hosp:"Regency Hospital",area:"Gorakhpur",fees:600,time:"Mon-Sat 9-3",note:"Gold Medal Winner, Senior Gynecologist",ini:"AS"},
+  {id:12,name:"Dr. Dekid Palmo",degree:"MBBS, MS (Surgery)",spec:"Gynecology",specH:"महिला रोग",exp:"15+",hosp:"LifeCare Hospital",area:"Civil Lines",fees:500,time:"Mon-Sat 10-2",note:"Surgery Specialist",ini:"DP"},
+  {id:13,name:"Dr. Shivanand Singh",degree:"MBBS, MS (Ortho)",spec:"Orthopedics",specH:"हड्डी रोग",exp:"20+",hosp:"Rana Hospital",area:"Chargawa",fees:500,time:"Mon-Sat 9-2",note:"Best Orthopedic in Gorakhpur",ini:"SS"},
+  {id:14,name:"Dr. Vatsal Khetan",degree:"MBBS, MS (Ortho)",spec:"Orthopedics",specH:"हड्डी रोग",exp:"12",hosp:"Khetan Knee N Shoulder Clinic",area:"Betiahata Road",fees:500,time:"Mon-Sat 10-2",note:"Knee & Shoulder Specialist",ini:"VK"},
+  {id:15,name:"Dr. Ajay Bharti",degree:"MBBS, MS (Ortho)",spec:"Orthopedics",specH:"हड्डी रोग",exp:"15+",hosp:"AIIMS Gorakhpur",area:"Kunraghat",fees:500,time:"OPD Daily",note:"AIIMS Ortho Dept., 65,000+ patients",ini:"AB"},
+  {id:16,name:"Dr. Mahima Mittal",degree:"MBBS, MD (Pediatrics)",spec:"Pediatrics",specH:"बाल रोग",exp:"15+",hosp:"AIIMS Gorakhpur",area:"Kunraghat",fees:500,time:"OPD Daily",note:"AIIMS Senior Pediatrician",ini:"MM"},
+  {id:17,name:"Dr. Kriti Mohan",degree:"MBBS, MD (Pediatrics)",spec:"Pediatrics",specH:"बाल रोग",exp:"12+",hosp:"AIIMS Gorakhpur",area:"Kunraghat",fees:500,time:"OPD Daily",note:"AIIMS Pediatrics Department",ini:"KM"},
+  {id:18,name:"Dr. Mamata Gupta",degree:"MBBS, MD (Pediatrics)",spec:"Pediatrics",specH:"बाल रोग",exp:"18+",hosp:"AIIMS Gorakhpur",area:"Kunraghat",fees:500,time:"OPD Daily",note:"AIIMS Pediatrics Specialist",ini:"MG"},
+  {id:19,name:"Dr. Satish Nayak (Neuro)",degree:"MBBS, MS, MCH (Neuro)",spec:"Neurology",specH:"न्यूरो / दिमाग",exp:"20+",hosp:"Rana Hospital",area:"Chargawa",fees:600,time:"Mon-Sat 9-2",note:"Best Neurosurgeon in Gorakhpur",ini:"SN"},
+  {id:20,name:"Dr. Mukund Agrawal",degree:"MBBS, MD (Neuro)",spec:"Neurology",specH:"न्यूरो / दिमाग",exp:"9",hosp:"Regency Hospital",area:"Gorakhpur",fees:700,time:"Mon-Sat 10-2",note:"Neurologist, Regency Hospital",ini:"MA"},
+  {id:21,name:"Dr. Arpit Srivastava",degree:"MBBS, MD (Nephro)",spec:"Nephrology",specH:"किडनी रोग",exp:"10+",hosp:"Regency Hospital",area:"Gorakhpur",fees:700,time:"Mon-Sat 9-2",note:"Distinguished Nephrologist",ini:"AS"},
+  {id:22,name:"Dr. Sudhir Shyam Kushwaha",degree:"MBBS, MS (Ortho)",spec:"Orthopedics",specH:"हड्डी रोग",exp:"18+",hosp:"AIIMS Gorakhpur",area:"Kunraghat",fees:500,time:"OPD Daily",note:"AIIMS Orthopedics Faculty",ini:"SK"},
+  {id:23,name:"Dr. Lokesh Kumar Gupta",degree:"MBBS, MD, DM",spec:"Cardiology",specH:"हृदय रोग",exp:"18+",hosp:"LifeCare Hospital",area:"Civil Lines",fees:800,time:"Mon-Sat 10-1",note:"99% Recommended Cardiologist",ini:"LG"},
+  {id:24,name:"Dr. Abhilasha Kedia",degree:"BDS, AGE",spec:"Dentistry",specH:"दंत रोग",exp:"8",hosp:"Khaatu Shyam Health Care",area:"Betiahata",fees:200,time:"Mon-Sat 10-6",note:"Experienced Dentist",ini:"AK"},
+  {id:25,name:"Dr. Dhwani Saxena",degree:"MBBS, MD (Derma)",spec:"Dermatology",specH:"त्वचा रोग",exp:"7",hosp:"Regency Hospital",area:"Gorakhpur",fees:600,time:"Mon-Sat 9-2",note:"Certified Dermatologist",ini:"DS"},
+  {id:26,name:"Dr. Rahul",degree:"MBBS, MS (ENT)",spec:"ENT",specH:"ENT",exp:"10+",hosp:"Regency Hospital",area:"Gorakhpur",fees:600,time:"Mon-Sat 9-2",note:"ENT Surgeon, ex-Kohinoor Hospital Mumbai",ini:"DR"},
+  {id:27,name:"Dr. Neerja Maurya Singh",degree:"MBBS, MD (Oncology)",spec:"Oncology",specH:"कैंसर",exp:"10+",hosp:"Regency Hospital",area:"Gorakhpur",fees:700,time:"Mon-Sat 9-1",note:"Senior Radiation Oncology Consultant",ini:"NM"},
+  {id:28,name:"Dr. Gajendra Prasad Gupta",degree:"MBBS, MD",spec:"Cardiology",specH:"हृदय रोग",exp:"10+",hosp:"Park Hospital",area:"Betiahata",fees:500,time:"Mon-Sat 10-2",note:"99% Recommended",ini:"GG"},
+  {id:29,name:"Dr. Rohit Gupta",degree:"MBBS, MD, DM",spec:"Cardiology",specH:"हृदय रोग",exp:"10+",hosp:"Rachit Hospital",area:"Medical College Road",fees:600,time:"Mon-Sat 9-2",note:"Interventional Cardiologist",ini:"RG"},
+  {id:30,name:"Dr. Ashish Ragav",degree:"MBBS, MD",spec:"Cardiology",specH:"हृदय रोग",exp:"10+",hosp:"LifeCare Hospital",area:"Civil Lines",fees:700,time:"Mon-Sat 10-2",note:"98% Recommended",ini:"AR"},
+];
+
+const hospitals = [
+  {id:1,name:"AIIMS Gorakhpur",type:"Sarkari",area:"Kunraghat",specs:"Superspecialty, All Departments, Research",fees:"Muft",emg:"24x7",web:"aiims.gorakhpur.ac.in",note:"Naya AIIMS, advanced facility"},
+  {id:2,name:"BRD Medical College & Nehru Hospital",type:"Sarkari",area:"Medical College Road",specs:"General Medicine, Surgery, Pediatrics, Gynecology",fees:"Muft",emg:"24x7",web:"brdmedical.org",note:"Gorakhpur ka sabse bada sarkari hospital"},
+  {id:3,name:"District Hospital Gorakhpur",type:"Sarkari",area:"Golghar",specs:"General OPD, Emergency, Maternity, Surgery",fees:"Muft",emg:"24x7",web:"-",note:"Government district hospital"},
+  {id:4,name:"District Women Hospital",type:"Sarkari",area:"Golghar",specs:"Mahila Rog, Prasav, Gynecology, Neonatal",fees:"Muft",emg:"24x7",web:"-",note:"Sirf mahilaon ke liye"},
+  {id:5,name:"Railway Hospital (LNM)",type:"Sarkari",area:"Gorakhpur Junction ke paas",specs:"General Medicine, Surgery, OPD",fees:"Railway Employees",emg:"Available",web:"-",note:"Railway karmchariyon ke liye"},
+  {id:6,name:"Air Force Hospital",type:"Sarkari",area:"Air Force Station",specs:"General, Surgery, OPD",fees:"Defence",emg:"Available",web:"-",note:"Defence personnel ke liye"},
+  {id:7,name:"BRD Cancer Institute",type:"Sarkari",area:"Medical College Road",specs:"Cancer, Oncology, Radiation, Chemotherapy",fees:"Muft/Subsidized",emg:"Available",web:"-",note:"Purvanchal ka major cancer center"},
+  {id:8,name:"Apollo Clinic Gorakhpur",type:"Private",area:"Betiahata Road",specs:"Cardiology, Nephrology, Radiology, Dental, Lab",fees:"Paid",emg:"Available",web:"apollogorakhpur.com",note:"NABL accredited lab, 870,000+ patients"},
+  {id:9,name:"LifeCare Hospital",type:"Private",area:"Civil Lines",specs:"Multispecialty, Surgery, Maternity, ICU, 24x7 Pharmacy",fees:"Paid",emg:"24x7",web:"lifecarehospitalindia.com",note:"Gorakhpur ka top private hospital, since 2006"},
+  {id:10,name:"Rachit Multispeciality Hospital",type:"Private",area:"Medical College Road",specs:"Cardiology, Neurology, ICU, Critical Care, Emergency",fees:"Paid",emg:"24x7",web:"rachithospital.com",note:"State-of-the-art quaternary care"},
+  {id:11,name:"Park Hospital",type:"Private",area:"Shahpur",specs:"Surgery, ICU, Orthopedics, Emergency",fees:"Paid",emg:"24x7",web:"-",note:"Best ICU facility, Dr. Onkar Rai"},
+  {id:12,name:"Regency Hospital",type:"Private",area:"Gorakhpur",specs:"Multispecialty, General Medicine, Surgery",fees:"Paid",emg:"Available",web:"-",note:"Trusted private hospital"},
+  {id:13,name:"Garg Hospital",type:"Private",area:"Gorakhpur",specs:"Orthopedic, Joint Replacement, Spine Surgery",fees:"Paid",emg:"Available",web:"-",note:"Orthopedic specialist"},
+  {id:14,name:"Anand Lok Hospital",type:"Private",area:"NH-29, Rajendra Nagar",specs:"Multispecialty, Emergency, ICU, Surgery",fees:"Paid",emg:"24x7",web:"anandlokhospitals.com",note:"Highway ke paas, achha emergency center"},
+  {id:15,name:"City Super Speciality Hospital",type:"Private",area:"BRD Medical College ke paas",specs:"Superspecialty, ICU, Surgery, Cardiology",fees:"Paid",emg:"24x7",web:"citysuperspecialityhospital.com",note:"Rating: 4.8 ⭐"},
+  {id:16,name:"Purvanchal Metro City Hospital",type:"Private",area:"Gorakhpur",specs:"Multispecialty, Maternity, Pediatrics, General",fees:"Paid",emg:"Available",web:"-",note:"Purvanchal region ke liye"},
+  {id:17,name:"Star Hospital",type:"Private",area:"Gorakhpur",specs:"General Medicine, Surgery, OPD",fees:"Paid",emg:"Available",web:"-",note:"Trusted local hospital"},
+  {id:18,name:"Shahi Global Hospital",type:"Private",area:"Gorakhpur",specs:"Multispecialty, Emergency, General Surgery",fees:"Paid",emg:"Available",web:"-",note:"Modern facilities"},
+  {id:19,name:"Savitri Hospital",type:"Private",area:"Gorakhpur",specs:"Maternity, Gynecology, Pediatrics, Neonatal",fees:"Paid",emg:"Available",web:"-",note:"Mahila aur bachon ke liye"},
+  {id:20,name:"Narayan Trauma & Multispecialty Hospital",type:"Private",area:"Gorakhpur",specs:"Trauma, Emergency, ICU, Surgery",fees:"Paid",emg:"24x7",web:"-",note:"Trauma specialist center"},
+];
+
+// ── PAGE NAVIGATION ──
+function showPage(id){
+  document.querySelectorAll('.page-section').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='doctors-page') renderDoctors(doctors);
+  if(id==='hospitals-page') renderHospitals(hospitals);
+  document.getElementById('mainNav').classList.remove('open');
+}
+function goHome(){
+  document.querySelectorAll('.page-section').forEach(p=>p.classList.remove('active'));
+  document.getElementById('home-page').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleNav(){document.getElementById('mainNav').classList.toggle('open');}
+
+// ── RENDER DOCTORS ──
+function renderDoctors(list){
+  const g=document.getElementById('docGrid');
+  if(!g)return;
+  if(!list.length){g.innerHTML='<div class="no-result">🔍<p>Koi doctor nahi mila. Kripya search badlein.</p></div>';return;}
+  g.innerHTML=list.map(d=>{
+    const msg=`Namaste! Mujhe ${d.name} (${d.specH}) se appointment book karni hai.\nHospital: ${d.hosp}, ${d.area}\nFees: ₹${d.fees} | Timing: ${d.time}`;
+    return `<div class="doctor-card">
+      <div class="doc-photo">${d.ini}<span class="exp-badge">${d.exp} Saal</span></div>
+      <div class="doc-body">
+        <span class="doc-tag">${d.specH}</span>
+        <h4>${d.name}</h4>
+        <div class="doc-degree">${d.degree}</div>
+        <p class="doc-meta">🏥 <b>${d.hosp}</b>, ${d.area}</p>
+        <p class="doc-meta">⏰ ${d.time}</p>
+        <div class="doc-fees-row"><span class="doc-fees-label">Consultation Fees</span><span class="doc-fees-amt">₹${d.fees}</span></div>
+        <p class="doc-note">⭐ ${d.note}</p>
+        <div class="doc-actions">
+          <a href="${WA(msg)}" target="_blank" class="act-wa">💬 WhatsApp Appointment</a>
+          <a href="tel:+916393668568" class="act-call">📞 Call</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── RENDER HOSPITALS ──
+function renderHospitals(list){
+  const g=document.getElementById('hospGrid');
+  if(!g)return;
+  if(!list.length){g.innerHTML='<div class="no-result">🔍<p>Koi hospital nahi mila.</p></div>';return;}
+  g.innerHTML=list.map(h=>{
+    const badge=h.type==='Sarkari'?'<span class="badge">🟢 सरकारी</span><span class="badge gold">'+h.fees+'</span>':'<span class="badge" style="background:#dbeafe;color:#1e40af;">🔵 Private</span><span class="badge red">Paid</span>';
+    const emgB=h.emg==='24x7'?'<span class="badge red">🚨 24x7 Emergency</span>':'<span class="badge">Emergency: '+h.emg+'</span>';
+    const webLink=h.web!=='-'?`<p>🌐 <a href="https://${h.web}" target="_blank" style="color:#0e5a52;">${h.web}</a></p>`:'';
+    const msg=`Namaste! ${h.name} ke baare mein jankari chahiye.\nArea: ${h.area}\nSpecialty: ${h.specs}`;
+    return `<div class="hosp-card">
+      <div class="hosp-icon">🏥</div>
+      <div style="flex:1">
+        <h4>${h.name}</h4>
+        <p>📍 ${h.area}</p>
+        <p>🩺 ${h.specs}</p>
+        ${webLink}
+        <p style="font-size:.78rem;color:#a87a55;margin-top:4px;">💡 ${h.note}</p>
+        <div class="badges">${badge}${emgB}</div>
+        <a href="${WA(msg)}" target="_blank" class="hosp-wa">💬 Jankari / Appointment</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── FILTERS ──
+function filterDoctors(){
+  const q=(document.getElementById('docSearch').value||'').toLowerCase();
+  const s=(document.getElementById('specSel').value||'').toLowerCase();
+  renderDoctors(doctors.filter(d=>
+    (!q||[d.name,d.spec,d.specH,d.hosp,d.area].some(x=>x.toLowerCase().includes(q)))&&
+    (!s||d.spec.toLowerCase()===s)
+  ));
+}
+function filterHospitals(){
+  const q=(document.getElementById('hospSearch').value||'').toLowerCase();
+  const t=(document.getElementById('hospTypeSel').value||'').toLowerCase();
+  renderHospitals(hospitals.filter(h=>
+    (!q||[h.name,h.area,h.specs].some(x=>x.toLowerCase().includes(q)))&&
+    (!t||h.type.toLowerCase()===t)
+  ));
+}
+function filterAndShow(spec){
+  showPage('doctors-page');
+  setTimeout(()=>{document.getElementById('specSel').value=spec;filterDoctors();},120);
+}
+
+// ── LIVE SEARCH ──
+function liveSearch(){
+  const q=document.getElementById('mainSearch').value.toLowerCase().trim();
+  const drop=document.getElementById('searchDrop');
+  if(!q){drop.classList.remove('show');return;}
+  const dRes=doctors.filter(d=>[d.name,d.spec,d.specH,d.hosp].some(x=>x.toLowerCase().includes(q))).slice(0,4);
+  const hRes=hospitals.filter(h=>[h.name,h.area,h.specs].some(x=>x.toLowerCase().includes(q))).slice(0,3);
+  const all=[...dRes.map(d=>({type:'d',emoji:'👨‍⚕️',bold:d.name,sub:`${d.specH} • ${d.hosp}`,id:d.id})),...hRes.map(h=>({type:'h',emoji:'🏥',bold:h.name,sub:h.area,id:h.id}))];
+  if(!all.length){drop.innerHTML='<div class="sdrop-item">❌ Koi result nahi mila</div>';drop.classList.add('show');return;}
+  drop.innerHTML=all.map(x=>`<div class="sdrop-item" onclick="handleDrop('${x.type}',${x.id})"><span class="si-emoji">${x.emoji}</span><div><b>${x.bold}</b><span>${x.sub}</span></div></div>`).join('');
+  drop.classList.add('show');
+}
+function handleDrop(type,id){
+  document.getElementById('searchDrop').classList.remove('show');
+  if(type==='d'){showPage('doctors-page');setTimeout(()=>{const d=doctors.find(x=>x.id===id);if(d){document.getElementById('docSearch').value=d.name;filterDoctors();}},150);}
+  else{showPage('hospitals-page');setTimeout(()=>{const h=hospitals.find(x=>x.id===id);if(h){document.getElementById('hospSearch').value=h.name;filterHospitals();}},150);}
+}
+function doSearch(){
+  const q=document.getElementById('mainSearch').value.toLowerCase().trim();
+  if(!q)return;
+  const dMatch=doctors.some(d=>[d.name,d.spec,d.specH,d.hosp].some(x=>x.toLowerCase().includes(q)));
+  if(dMatch){showPage('doctors-page');setTimeout(()=>{document.getElementById('docSearch').value=document.getElementById('mainSearch').value;filterDoctors();},150);}
+  else{showPage('hospitals-page');setTimeout(()=>{document.getElementById('hospSearch').value=document.getElementById('mainSearch').value;filterHospitals();},150);}
+  document.getElementById('searchDrop').classList.remove('show');
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))document.getElementById('searchDrop').classList.remove('show');});
+document.addEventListener('DOMContentLoaded',()=>{
+  const inp=document.getElementById('mainSearch');
+  if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+});
+
+// ── FORM SUBMIT ──
+function submitForm(e){
+  e.preventDefault();
+  const inputs=e.target.querySelectorAll('input,select,textarea');
+  let msg='🙏 Namaste! MyDoctorSathi se appointment request:\n\n';
+  const labels=['Naam','Mobile','Bimari/Symptoms','Speciality','Area','Extra Info'];
+  inputs.forEach((inp,i)=>{if(inp.value)msg+=`${labels[i]||inp.placeholder}: ${inp.value}\n`;});
+  window.open(`https://wa.me/916393668568?text=${encodeURIComponent(msg)}`,'_blank');
+}
+</script>
+</body>
+</html>
